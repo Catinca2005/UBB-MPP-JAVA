@@ -1,0 +1,22 @@
+plugins {
+    // The application plugin implicitly applies the 'java' plugin
+    // and adds the 'run' task to execute the server via Gradle.
+    id 'application'
+}
+
+dependencies {
+    // The server is the "Brain", so it needs access to all other modules
+    implementation project(':FestivalModel')
+    implementation project(':FestivalPersistence')
+    implementation project(':FestivalServices')
+    implementation project(':FestivalNetworking')
+
+    // Spring context for wiring the server dependencies
+    implementation 'org.springframework:spring-context:6.2.16'
+}
+
+application {
+    // The fully qualified name of the class containing the main() method.
+    // Notice we include the package name 'festival.server.' before the class name.
+    mainClass = 'StartJsonServer'
+}

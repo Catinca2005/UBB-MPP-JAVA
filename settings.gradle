@@ -1,0 +1,8 @@
+rootProject.name = 'FestivalSystem'
+include 'FestivalModel'
+include 'FestivalPersistence'
+include 'FestivalServices'
+include 'FestivalNetworking'
+include 'FestivalServer'
+include 'FestivalClient'
+include 'FestivalClientFX'

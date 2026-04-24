@@ -1,0 +1,19 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Depends on the Model to use entities in method signatures
+    implementation project(':FestivalModel')
+}
+
+test {
+    useJUnitPlatform()
+}

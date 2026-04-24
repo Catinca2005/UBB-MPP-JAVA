@@ -1,0 +1,27 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Depends on the Model to know what entities to save
+    implementation project(':FestivalModel')
+
+    // SQLite Driver for database operations
+    implementation group: 'org.xerial', name: 'sqlite-jdbc', version: '3.49.0.0'
+
+    // Spring Framework (Core & Context) for dependency injection
+    implementation 'org.springframework:spring-context:6.2.16'
+    implementation 'org.springframework:spring-beans:6.2.16'
+    implementation 'org.springframework:spring-core:6.2.16'
+}
+
+test {
+    useJUnitPlatform()
+}

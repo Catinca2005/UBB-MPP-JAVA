@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<AnchorPane prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="festival.client.gui.MainController">
+    <children>
+        <TableView fx:id="showsTable" layoutX="20.0" layoutY="60.0" prefHeight="250.0" prefWidth="660.0">
+            <columns>
+                <TableColumn fx:id="artistColumn" text="Artist ID" prefWidth="100"/>
+                <TableColumn fx:id="locationColumn" text="Location" prefWidth="150"/>
+                <TableColumn fx:id="availableColumn" text="Available" prefWidth="100"/>
+                <TableColumn fx:id="soldColumn" text="Sold" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <Label layoutX="20.0" layoutY="20.0" text="Available Shows" style="-fx-font-weight: bold;"/>
+
+        <HBox layoutX="20.0" layoutY="325.0" spacing="10" alignment="CENTER_LEFT">
+            <Label text="Search by Date:"/>
+            <DatePicker fx:id="searchDatePicker"/>
+            <Button text="Filter" onAction="#handleSearchByDate"/>
+        </HBox>
+
+        <Separator layoutX="20.0" layoutY="370.0" prefWidth="660.0"/>
+
+        <GridPane layoutX="20.0" layoutY="385.0" hgap="10" vgap="10">
+            <Label text="Buyer Name:"/>
+            <TextField fx:id="buyerNameField" GridPane.columnIndex="1"/>
+
+            <Label text="Seats:" GridPane.rowIndex="1"/>
+            <TextField fx:id="ticketQuantityField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Button text="Buy Tickets" onAction="#handleBuyTicket"
+                    GridPane.columnIndex="2" GridPane.rowIndex="1" prefWidth="120"/>
+        </GridPane>
+
+        <Button text="Logout" layoutX="620.0" layoutY="450.0" onAction="#handleLogout"/>
+    </children>
+</AnchorPane>

@@ -1,0 +1,23 @@
+plugins {
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.0.13'
+}
+
+javafx {
+    version = "17"
+    modules = [ 'javafx.controls', 'javafx.fxml' ]
+}
+
+dependencies {
+    implementation project(':FestivalModel')
+    implementation project(':FestivalServices')
+    implementation project(':FestivalNetworking')
+    implementation project(':FestivalClient')
+
+    // Spring context if you use it for FX Controllers
+    implementation 'org.springframework:spring-context:6.2.16'
+}
+
+application {
+    mainClass = 'festival.client.StartJsonClientFX'
+}

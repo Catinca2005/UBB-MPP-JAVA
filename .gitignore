@@ -1,0 +1,20 @@
+# --- IDE specific ---
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# --- Gradle specific ---
+.gradle/
+build/
+/*/build/
+bin/
+
+# --- OS specific ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/

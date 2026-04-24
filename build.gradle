@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+}
+
+allprojects {
+    group = 'ro.ubb.festival'
+    version = '1.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+// These settings apply to all 7 sub-modules automatically
+subprojects {
+    apply plugin: 'java'
+
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+
+    dependencies {
+        // Logging core (Log4j2) applied to all modules
+        implementation group: 'org.apache.logging.log4j', name: 'log4j-api', version: '2.14.0'
+        implementation group: 'org.apache.logging.log4j', name: 'log4j-core', version: '2.14.0'
+
+        // Testing dependencies applied to all modules
+        testImplementation platform('org.junit:junit-bom:5.10.0')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+}
